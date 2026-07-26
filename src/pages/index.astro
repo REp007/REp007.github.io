@@ -50,26 +50,35 @@ const cursor = "https://cursor.com/@amrani";
   </head>
 
   <body>
+    <div class="page-atmosphere" aria-hidden="true"></div>
+
     <main class="hero">
       <div class="stage">
       <nav class="nav" dir="ltr" aria-label="Navigation principale" data-navigation>
-        <a class="brand" href="/" aria-label="Accueil El-Amrani Youssef">
+        <div class="nav-start">
+          <a class="nav-link" href="#who">
+            <span class="copy-fr">Qui est-il ?</span>
+            <span class="copy-ar" lang="ar" dir="rtl">من هو؟</span>
+          </a>
+
+          <a class="nav-link" href="#about">
+            <span class="copy-fr">À propos de lui</span>
+            <span class="copy-ar" lang="ar" dir="rtl">نبذة عنه</span>
+          </a>
+        </div>
+
+        <a class="brand nav-brand" href="/" aria-label="Accueil El-Amrani Youssef">
           <img src="/assets/icone.svg" alt="" width="36" height="36" />
-
-          <span class="brand-name brand-name-fr" lang="fr">
-            <span class="brand-family">El-Amrani</span>
-            <span class="brand-firstname brand-firstname-latin">Youssef</span>
-          </span>
-
-          <span class="brand-name brand-name-ar" lang="ar" dir="rtl">
-            <span class="brand-family">العمراني</span>
-            <span class="brand-firstname brand-firstname-arabic">يوسف</span>
-          </span>
         </a>
 
-        <div class="nav-actions">
+        <div class="nav-end">
+          <a class="nav-link nav-contact" href={`mailto:${email}`}>
+            <span class="copy-fr">Le contacter</span>
+            <span class="copy-ar" lang="ar" dir="rtl">تواصل معه</span>
+          </a>
+
           <button
-            class="language-button"
+            class="nav-link language-toggle"
             type="button"
             aria-label="Passer à l'arabe"
             data-language-button
@@ -78,41 +87,13 @@ const cursor = "https://cursor.com/@amrani";
             <span class="language-separator" aria-hidden="true">/</span>
             <span class="language-choice language-choice-ar" lang="ar">ع</span>
           </button>
-
-          <button
-            class="menu-button"
-            type="button"
-            aria-label="Ouvrir le menu"
-            aria-controls="site-menu"
-            aria-expanded="false"
-            data-menu-button
-          >
-            <span></span>
-            <span></span>
-          </button>
         </div>
       </nav>
-
-      <aside class="menu-panel" id="site-menu" dir="ltr" data-menu-panel hidden>
-        <a href={`mailto:${email}`}>
-          <span class="copy-fr">Me contacter</span>
-          <span class="copy-ar" lang="ar" dir="rtl">تواصل معي</span>
-        </a>
-
-        <a href={github} target="_blank" rel="noopener noreferrer">GitHub</a>
-
-        <a href={x} target="_blank" rel="noopener noreferrer">X</a>
-
-      <!--  <a href={bsky} target="_blank" rel="noopener noreferrer">
-          <span class="copy-fr">Voir mon CV</span>
-          <span class="copy-ar" lang="ar" dir="rtl">عرض السيرة الذاتية</span>
-        </a> -->
-      </aside>
 
       <!-- <div class="accent-line accent-line-horizontal" aria-hidden="true"></div>
       <div class="accent-line accent-line-vertical" aria-hidden="true"></div> -->
 
-      <section class="intro" aria-labelledby="hero-title">
+      <section class="intro" id="who" aria-labelledby="hero-title">
         <h1 id="hero-title">
           <span class="hero-copy hero-copy-fr" lang="fr">
             <span class="person-name">
@@ -141,7 +122,7 @@ const cursor = "https://cursor.com/@amrani";
           </span>
         </h1>
 
-        <div class="description">
+        <div class="description" id="about">
           <div class="description-fr" lang="fr">
             <p>
               Pour les non-initiés, une ombre&nbsp;; pour les attentifs, un
@@ -248,12 +229,9 @@ const cursor = "https://cursor.com/@amrani";
     </main>
 
     <script is:inline>
-      console.log(`;D`);
       (() => {
         const root = document.documentElement;
         const languageButton = document.querySelector("[data-language-button]");
-        const menuButton = document.querySelector("[data-menu-button]");
-        const menuPanel = document.querySelector("[data-menu-panel]");
         const navigation = document.querySelector("[data-navigation]");
         const socials = document.querySelector("[data-socials]");
         const description = document.querySelector("#page-description");
@@ -266,8 +244,6 @@ const cursor = "https://cursor.com/@amrani";
             languageLabel: "Passer à l'arabe",
             navigationLabel: "Navigation principale",
             socialsLabel: "Réseaux sociaux et liens",
-            openMenu: "Ouvrir le menu",
-            closeMenu: "Fermer le menu",
           },
           ar: {
             title: "يوسف العمراني — مطوّر شامل",
@@ -276,36 +252,11 @@ const cursor = "https://cursor.com/@amrani";
             languageLabel: "الانتقال إلى الفرنسية",
             navigationLabel: "التنقل الرئيسي",
             socialsLabel: "روابط التواصل والحسابات",
-            openMenu: "فتح القائمة",
-            closeMenu: "إغلاق القائمة",
           },
         };
 
         const getLanguage = () =>
           root.dataset.language === "ar" ? "ar" : "fr";
-
-        const menuIsOpen = () =>
-          menuButton?.getAttribute("aria-expanded") === "true";
-
-        const updateMenuLabel = () => {
-          if (!menuButton) return;
-
-          const language = getLanguage();
-          const label = menuIsOpen()
-            ? content[language].closeMenu
-            : content[language].openMenu;
-
-          menuButton.setAttribute("aria-label", label);
-        };
-
-        const setMenu = (open) => {
-          if (!menuButton || !menuPanel) return;
-
-          menuButton.setAttribute("aria-expanded", String(open));
-          menuButton.classList.toggle("is-open", open);
-          menuPanel.hidden = !open;
-          updateMenuLabel();
-        };
 
         const setLanguage = (language) => {
           const nextLanguage = language === "ar" ? "ar" : "fr";
@@ -320,8 +271,6 @@ const cursor = "https://cursor.com/@amrani";
           navigation?.setAttribute("aria-label", translation.navigationLabel);
           socials?.setAttribute("aria-label", translation.socialsLabel);
 
-          updateMenuLabel();
-
           try {
             localStorage.setItem("portfolio-language", nextLanguage);
           } catch {
@@ -331,32 +280,6 @@ const cursor = "https://cursor.com/@amrani";
 
         languageButton?.addEventListener("click", () => {
           setLanguage(getLanguage() === "fr" ? "ar" : "fr");
-        });
-
-        menuButton?.addEventListener("click", () => {
-          setMenu(!menuIsOpen());
-        });
-
-        menuPanel?.querySelectorAll("a").forEach((link) => {
-          link.addEventListener("click", () => setMenu(false));
-        });
-
-        document.addEventListener("click", (event) => {
-          if (!menuIsOpen()) return;
-
-          const target = event.target;
-          if (!(target instanceof Node)) return;
-          if (menuButton?.contains(target)) return;
-          if (menuPanel?.contains(target)) return;
-
-          setMenu(false);
-        });
-
-        document.addEventListener("keydown", (event) => {
-          if (event.key === "Escape") {
-            setMenu(false);
-            menuButton?.focus();
-          }
         });
 
         setLanguage(getLanguage());
@@ -392,6 +315,40 @@ const cursor = "https://cursor.com/@amrani";
     --border: rgba(255, 255, 255, 0.13);
     --latin-font: Helvetica, "Helvetica Neue", Arial, sans-serif;
     --arabic-font: "Thmanyah Sans", Arial, sans-serif;
+    --stage-inline: clamp(1.25rem, 3vw, 2.5rem);
+    --hero-photo: url("/assets/HNCBoh7bIAAlVCE.jpeg");
+    --hero-shade: linear-gradient(90deg, rgba(0, 0, 0, 0.76), rgba(0, 0, 0, 0.22));
+    --hero-glow: radial-gradient(
+      circle at 82% 22%,
+      rgba(183, 45, 50, 0.14),
+      transparent 34%
+    );
+    --hero-fade: linear-gradient(
+      to bottom,
+      rgba(5, 5, 5, 0.04),
+      rgba(5, 5, 5, 0.68)
+    );
+  }
+
+  html[data-language="ar"] {
+    --hero-shade: linear-gradient(-90deg, rgba(0, 0, 0, 0.76), rgba(0, 0, 0, 0.22));
+    --hero-glow: radial-gradient(
+      circle at 18% 22%,
+      rgba(183, 45, 50, 0.14),
+      transparent 34%
+    );
+  }
+
+  @media (max-width: 760px) {
+    :root,
+    html[data-language="ar"] {
+      --stage-inline: 1rem;
+      --hero-shade: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.3),
+        rgba(0, 0, 0, 0.84)
+      );
+    }
   }
 
   *,
@@ -412,9 +369,9 @@ const cursor = "https://cursor.com/@amrani";
   }
 
   ::selection {
-  background-color: var(--red); /* Changes the highlight box color (e.g., orange) */
-  color: var(--white);            /* Changes the text color inside the highlight */
-}
+    background-color: var(--red);
+    color: var(--white);
+  }
 
   body {
     overflow-x: hidden;
@@ -425,18 +382,28 @@ const cursor = "https://cursor.com/@amrani";
     -webkit-font-smoothing: antialiased;
   }
 
+  .page-atmosphere {
+    position: fixed;
+    z-index: 0;
+    inset: 0;
+    pointer-events: none;
+    background:
+      var(--hero-glow),
+      var(--hero-fade),
+      var(--hero-shade),
+      var(--hero-photo) center / cover no-repeat;
+  }
+
   html[lang="ar"] body {
     font-family: var(--arabic-font);
   }
 
-  html[data-language="fr"] .brand-name-ar,
   html[data-language="fr"] .hero-copy-ar,
   html[data-language="fr"] .description-ar,
   html[data-language="fr"] .copy-ar {
     display: none !important;
   }
 
-  html[data-language="ar"] .brand-name-fr,
   html[data-language="ar"] .hero-copy-fr,
   html[data-language="ar"] .description-fr,
   html[data-language="ar"] .copy-fr {
@@ -471,12 +438,12 @@ const cursor = "https://cursor.com/@amrani";
 
   .hero {
     position: relative;
+    z-index: 1;
     display: flex;
     justify-content: center;
     align-items: stretch;
     min-height: 100svh;
     overflow: hidden;
-    isolation: isolate;
   }
 
   .stage {
@@ -487,40 +454,7 @@ const cursor = "https://cursor.com/@amrani";
     width: min(100%, 84rem);
     min-height: 100svh;
     margin: 0 auto;
-    padding-inline: clamp(1.25rem, 3vw, 2.5rem);
-  }
-
-  .hero::before {
-    position: absolute;
-    z-index: -2;
-    inset: 0;
-    content: "";
-    background:
-      linear-gradient(90deg, rgba(0, 0, 0, 0.76), rgba(0, 0, 0, 0.22)),
-      url("/assets/HNCBoh7bIAAlVCE.jpeg") center / cover no-repeat;
-  }
-
-  html[data-language="ar"] .hero::before {
-    background:
-      linear-gradient(-90deg, rgba(0, 0, 0, 0.76), rgba(0, 0, 0, 0.22)),
-      url("/assets/HNCBoh7bIAAlVCE.jpeg") center / cover no-repeat;
-  }
-
-  .hero::after {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    content: "";
-    pointer-events: none;
-    background:
-      radial-gradient(circle at 82% 22%, rgba(183, 45, 50, 0.14), transparent 34%),
-      linear-gradient(to bottom, rgba(5, 5, 5, 0.04), rgba(5, 5, 5, 0.68));
-  }
-
-  html[data-language="ar"] .hero::after {
-    background:
-      radial-gradient(circle at 18% 22%, rgba(183, 45, 50, 0.14), transparent 34%),
-      linear-gradient(to bottom, rgba(5, 5, 5, 0.04), rgba(5, 5, 5, 0.68));
+    padding-inline: var(--stage-inline);
   }
 
   .nav,
@@ -534,179 +468,104 @@ const cursor = "https://cursor.com/@amrani";
     top: 0;
     right: 0;
     left: 0;
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    justify-content: space-between;
+    gap: clamp(0.75rem, 2vw, 1.5rem);
     width: 100%;
     min-height: 5.6rem;
-    padding: 1.4rem 0 1rem;
+    padding: 1.4rem var(--stage-inline) 1rem;
+  }
+
+  .nav-start,
+  .nav-end {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .nav-start {
+    justify-content: flex-start;
+    gap: clamp(0.85rem, 1.8vw, 1.6rem);
+  }
+
+  .nav-end {
+    justify-content: flex-end;
+    gap: clamp(0.65rem, 1.5vw, 1.1rem);
+  }
+
+  .nav-link {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: clamp(0.72rem, 0.95vw, 0.88rem);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      color 180ms ease,
+      opacity 180ms ease;
+  }
+
+  html[lang="ar"] .nav-link {
+    font-family: var(--arabic-font);
+    font-size: clamp(0.82rem, 1.05vw, 0.98rem);
+    letter-spacing: 0;
+  }
+
+  .nav-link:hover {
+    color: var(--white);
+  }
+
+  .nav-contact {
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .nav-brand {
+    justify-self: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.15rem;
   }
 
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.72rem;
-    min-width: 0;
+    justify-content: center;
     text-decoration: none;
   }
 
   .brand img {
     flex: 0 0 auto;
-    width: clamp(2rem, 2.7vw, 2.5rem);
-    height: clamp(2rem, 2.7vw, 2.5rem);
+    width: clamp(2.15rem, 3vw, 2.85rem);
+    height: clamp(2.15rem, 3vw, 2.85rem);
     object-fit: contain;
     filter: invert(1);
   }
 
-  .brand-name {
+  .language-toggle {
     display: inline-flex;
-    align-items: baseline;
-    gap: 0.38rem;
-    white-space: nowrap;
-  }
-
-  .brand-family {
-    font-size: clamp(0.74rem, 1vw, 0.92rem);
-    font-weight: 700;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-  }
-
-  html[lang="ar"] .brand-family {
-    font-family: var(--arabic-font);
-    font-size: clamp(0.9rem, 1.2vw, 1.08rem);
-    letter-spacing: 0;
-    text-transform: none;
-  }
-
-  .brand-firstname-latin {
-    color: var(--red);
-    font-family: "Bonheur Royale", cursive;
-    font-size: clamp(1.45rem, 2.1vw, 1.95rem);
-    line-height: 0.8;
-    transform: rotate(-3deg);
-  }
-
-  .brand-firstname-arabic {
-    color: var(--red);
-    font-family: var(--arabic-font);
-    font-size: 1.05em;
-    font-weight: 700;
-  }
-
-  .nav-actions {
-    display: flex;
     align-items: center;
-    gap: clamp(0.65rem, 2vw, 1.4rem);
-  }
-
-  .language-button,
-  .menu-button {
-    border: 1px solid var(--border);
-    background: rgba(5, 5, 5, 0.36);
-    backdrop-filter: blur(12px);
+    gap: 0.2em;
+    padding: 0;
+    border: 0;
+    background: none;
     cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
   }
 
-  .language-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.42rem;
-    min-width: 4.7rem;
-    min-height: 2.75rem;
-    padding: 0.5rem 0.85rem;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    transition:
-      border-color 180ms ease,
-      background 180ms ease,
-      transform 180ms ease;
+  .language-choice-fr {
+    font-family: var(--latin-font);
   }
 
   .language-choice-ar {
     font-family: var(--arabic-font);
-    font-size: 1rem;
   }
 
   .language-separator {
     color: var(--red);
-  }
-
-  .language-button:hover,
-  .menu-button:hover {
-    border-color: rgba(255, 255, 255, 0.34);
-    background: rgba(255, 255, 255, 0.07);
-  }
-
-  .language-button:hover {
-    transform: translateY(-1px);
-  }
-
-  .menu-button {
-    display: grid;
-    width: 2.85rem;
-    height: 2.85rem;
-    padding: 0;
-    border-radius: 50%;
-    place-content: center;
-  }
-
-  .menu-button span {
-    display: block;
-    width: 1.15rem;
-    height: 1px;
-    margin: 0.17rem 0;
-    background: currentColor;
-    transition:
-      transform 180ms ease,
-      margin 180ms ease;
-  }
-
-  .menu-button.is-open span {
-    margin: -0.5px 0;
-  }
-
-  .menu-button.is-open span:first-child {
-    transform: rotate(45deg);
-  }
-
-  .menu-button.is-open span:last-child {
-    transform: rotate(-45deg);
-  }
-
-  .menu-panel {
-    position: absolute;
-    z-index: 50;
-    top: 5.5rem;
-    right: 0;
-    display: grid;
-    width: min(19rem, 100%);
-    padding: 0.9rem;
-    border: 1px solid var(--border);
-    border-radius: 1rem;
-    background: var(--surface);
-    box-shadow: 0 1.4rem 4rem rgba(0, 0, 0, 0.42);
-    backdrop-filter: blur(20px);
-  }
-
-  .menu-panel[hidden] {
-    display: none;
-  }
-
-  .menu-panel a {
-    display: flex;
-    align-items: center;
-    min-height: 3rem;
-    padding: 0.65rem 0.75rem;
-    border-radius: 0.72rem;
-    text-decoration: none;
-    transition: background 180ms ease;
-  }
-
-  .menu-panel a:hover {
-    background: rgba(255, 255, 255, 0.08);
   }
 
   .accent-line {
@@ -742,10 +601,15 @@ const cursor = "https://cursor.com/@amrani";
     width: 100%;
     margin: 0;
     padding: 9rem 0 8rem;
+    scroll-margin-top: 6rem;
   }
 
   html[data-language="ar"] .intro {
     direction: rtl;
+  }
+
+  #about {
+    scroll-margin-top: 5rem;
   }
 
   .intro h1 {
@@ -899,72 +763,36 @@ const cursor = "https://cursor.com/@amrani";
   }
 
   @media (max-width: 760px) {
-    .stage {
-      padding-inline: 1rem;
-    }
-
-    .hero::before,
-    html[data-language="ar"] .hero::before {
-      background:
-        linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.84)),
-        url("/assets/HNCBoh7bIAAlVCE.jpeg") center / cover no-repeat;
-    }
-
     .nav {
-      position: absolute;
-      min-height: 4.9rem;
-      padding: 1rem 0 0.75rem;
-      background: linear-gradient(
-        to bottom,
-        rgba(5, 5, 5, 0.92),
-        rgba(5, 5, 5, 0)
-      );
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 0.45rem;
+      min-height: 4.6rem;
+      padding: 0.85rem var(--stage-inline) 0.7rem;
     }
 
-    .brand {
-      gap: 0.5rem;
+    .nav-start {
+      gap: 0.55rem;
+    }
+
+    .nav-end {
+      gap: 0.45rem;
+    }
+
+    .nav-link {
+      font-size: 0.68rem;
+    }
+
+    html[lang="ar"] .nav-link {
+      font-size: 0.76rem;
+    }
+
+    .nav-brand {
+      padding: 0.1rem;
     }
 
     .brand img {
-      width: 2.15rem;
-      height: 2.15rem;
-    }
-
-    .brand-name {
-      gap: 0.25rem;
-    }
-
-    .brand-family {
-      font-size: 0.7rem;
-    }
-
-    .brand-firstname-latin {
-      font-size: 1.3rem;
-    }
-
-    html[lang="ar"] .brand-family {
-      font-size: 0.85rem;
-    }
-
-    .nav-actions {
-      gap: 0.5rem;
-    }
-
-    .language-button {
-      min-width: 4.2rem;
-      min-height: 2.55rem;
-      padding: 0.45rem 0.65rem;
-    }
-
-    .menu-button {
-      width: 2.6rem;
-      height: 2.6rem;
-    }
-
-    .menu-panel {
-      top: 4.8rem;
-      right: 0;
-      width: min(19rem, 100%);
+      width: 2rem;
+      height: 2rem;
     }
 
     .accent-line-horizontal {
@@ -1047,23 +875,35 @@ const cursor = "https://cursor.com/@amrani";
   }
 
   @media (max-width: 390px) {
-    .brand-family {
-      font-size: 0.64rem;
+    .nav {
+      gap: 0.3rem;
+      min-height: 4.2rem;
+      padding-top: 0.7rem;
     }
 
-    .brand-firstname-latin {
-      font-size: 1.12rem;
+    .nav-start {
+      gap: 0.35rem;
     }
 
-    html[lang="ar"] .brand-family {
-      font-size: 0.78rem;
+    .nav-end {
+      gap: 0.35rem;
     }
 
-    .language-button {
-      min-width: 3.9rem;
-      padding-right: 0.52rem;
-      padding-left: 0.52rem;
-      font-size: 0.7rem;
+    .nav-link {
+      font-size: 0.58rem;
+    }
+
+    html[lang="ar"] .nav-link {
+      font-size: 0.66rem;
+    }
+
+    .nav-brand {
+      padding: 0.05rem;
+    }
+
+    .brand img {
+      width: 1.75rem;
+      height: 1.75rem;
     }
 
     .intro {
