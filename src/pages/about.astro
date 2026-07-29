@@ -1,0 +1,224 @@
+---
+import Portfolio from "../layouts/Portfolio.astro";
+import AboutTopicTags from "../components/AboutTopicTags.astro";
+import MusicPlayerCarousel from "../components/MusicPlayerCarousel.astro";
+import { maintenanceMode, site } from "../data/site";
+import { aboutTopics } from "../data/about";
+
+if (maintenanceMode) {
+  return Astro.redirect("/");
+}
+---
+
+<Portfolio
+  activePage="about"
+  titleFr={`À propos — ${site.name}`}
+  titleAr={`نبذة — ${site.name}`}
+  descriptionFr={`À propos de ${site.name} — développeur full-stack.`}
+  descriptionAr={`نبذة عن ${site.name} — مطوّر شامل.`}
+>
+  <div class="about-cinema" data-about-cinema>
+    <section
+      class="about-panel about-snap-panel"
+      id="about-intro"
+      aria-labelledby="about-title"
+    >
+      <header class="about-header">
+        <h1 id="about-title">
+          <span class="about-copy about-copy-fr" lang="fr">
+            <span class="about-hash" aria-hidden="true">#</span>
+            <span class="about-title-text">À propos de lui</span>
+          </span>
+
+          <span class="about-copy about-copy-ar" lang="ar" dir="rtl">
+            <span class="about-hash" dir="ltr" aria-hidden="true">#</span>
+            <span class="about-title-text">نبذة عنه</span>
+          </span>
+        </h1>
+
+        <p class="about-subtitle copy-fr" lang="fr">En quelques mots</p>
+        <p class="about-subtitle copy-ar" lang="ar" dir="rtl">في سطور</p>
+      </header>
+
+      <p class="about-placeholder copy-fr" lang="fr">
+        Texte provisoire — remplacez ce contenu par une biographie, un manifeste
+        ou tout ce que vous souhaitez partager ici.
+      </p>
+
+      <p class="about-placeholder copy-ar" lang="ar" dir="rtl">
+        نص مؤقت — استبدل هذا المحتوى بسيرة ذاتية أو برسالة أو بأي نص تريد
+        مشاركته هنا.
+      </p>
+
+      <AboutTopicTags />
+    </section>
+
+    <section
+      class="about-room about-snap-panel"
+      id="about-room"
+      aria-live="polite"
+      hidden
+    >
+      {
+        aboutTopics.map((topic) => (
+          <article
+            class="about-room-panel"
+            id={`about-${topic.id}`}
+            data-topic-panel={topic.id}
+            hidden
+            aria-labelledby={`about-topic-${topic.id}`}
+          >
+            <div class="about-topic-inner">
+              <header class="about-topic-header">
+                <h2 class="about-topic-title" id={`about-topic-${topic.id}`}>
+                  <span class="about-copy about-copy-fr" lang="fr">
+                    <span class="about-hash" aria-hidden="true">
+                      #
+                    </span>
+                    <span class="about-title-text">{topic.titleFr}</span>
+                  </span>
+
+                  <span class="about-copy about-copy-ar" lang="ar" dir="rtl">
+                    <span class="about-hash" dir="ltr" aria-hidden="true">
+                      #
+                    </span>
+                    <span class="about-title-text">{topic.titleAr}</span>
+                  </span>
+                </h2>
+              </header>
+
+              {topic.id === "musique" ? <MusicPlayerCarousel /> : null}
+
+              <p class="about-topic-body copy-fr" lang="fr">
+                {topic.bodyFr}
+              </p>
+              <p class="about-topic-body copy-ar" lang="ar" dir="rtl">
+                {topic.bodyAr}
+              </p>
+
+              <p class="about-room-hint copy-fr" lang="fr">
+                Remontez pour revenir aux tags
+              </p>
+              <p class="about-room-hint copy-ar" lang="ar" dir="rtl">
+                مرّر للأعلى للعودة إلى الوسوم
+              </p>
+            </div>
+          </article>
+        ))
+      }
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      const scroller = document.querySelector(".hero--about");
+      const cinema = document.querySelector("[data-about-cinema]");
+      const intro = document.getElementById("about-intro");
+      const room = document.getElementById("about-room");
+
+      if (
+        !(scroller instanceof HTMLElement) ||
+        !(cinema instanceof HTMLElement) ||
+        !(intro instanceof HTMLElement) ||
+        !(room instanceof HTMLElement)
+      ) {
+        return;
+      }
+
+      const topicPanels = Array.from(
+        room.querySelectorAll<HTMLElement>("[data-topic-panel]"),
+      );
+      const topicLinks = Array.from(
+        cinema.querySelectorAll<HTMLAnchorElement>("a[data-about-topic]"),
+      );
+
+      let activeTopic: string | null = null;
+
+      const pauseAllMusic = () => {
+        room.querySelectorAll("[data-music-player]").forEach((player) => {
+          const audio = player.querySelector("[data-music-audio]");
+          if (audio instanceof HTMLAudioElement) {
+            audio.pause();
+          }
+
+          player.classList.remove("is-playing");
+          player
+            .querySelector("[data-music-toggle]")
+            ?.setAttribute("aria-pressed", "false");
+        });
+      };
+
+      const setActiveTopic = (topicId: string | null) => {
+        activeTopic = topicId;
+
+        topicLinks.forEach((link) => {
+          link.classList.toggle(
+            "is-active",
+            Boolean(topicId && link.dataset.aboutTopic === topicId),
+          );
+        });
+      };
+
+      const showTopic = (topicId: string) => {
+        topicPanels.forEach((panel) => {
+          const isActive = panel.dataset.topicPanel === topicId;
+          panel.hidden = !isActive;
+        });
+
+        room.hidden = false;
+        setActiveTopic(topicId);
+      };
+
+      const closeRoom = () => {
+        room.hidden = true;
+        topicPanels.forEach((panel) => {
+          panel.hidden = true;
+        });
+        pauseAllMusic();
+        setActiveTopic(null);
+      };
+
+      const scrollTo = (panel: HTMLElement) => {
+        const top =
+          panel.getBoundingClientRect().top -
+          scroller.getBoundingClientRect().top +
+          scroller.scrollTop;
+
+        scroller.scrollTo({ top, behavior: "smooth" });
+      };
+
+      cinema.addEventListener("click", (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+
+        const link = target.closest("a[data-about-topic]");
+        if (!(link instanceof HTMLAnchorElement) || !link.dataset.aboutTopic) {
+          return;
+        }
+
+        event.preventDefault();
+        showTopic(link.dataset.aboutTopic);
+        scrollTo(room);
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting || entry.intersectionRatio < 0.55) return;
+
+            if (entry.target === intro) {
+              closeRoom();
+            }
+          });
+        },
+        {
+          root: scroller,
+          threshold: [0.55, 0.75],
+        },
+      );
+
+      observer.observe(intro);
+      observer.observe(room);
+    })();
+  </script>
+</Portfolio>

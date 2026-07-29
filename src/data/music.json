@@ -1,0 +1,31 @@
+{
+  "tracks": [
+    {
+      "id": "brighter-days",
+      "nameFr": "Brighter Days",
+      "nameAr": "Brighter Days",
+      "artistFr": "Gabriel Albuquerqüe",
+      "artistAr": "Gabriel Albuquerqüe",
+      "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/be/64/c0/be64c06d-bbe5-4482-21a0-5b299ec84d17/mzaf_4073016511253522229.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a2/6f/d9/a26fd97f-0588-f7a3-18c3-003b572c5257/artwork.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "ice-l",
+      "nameFr": "ICE - L",
+      "nameAr": "ICE - L",
+      "artistFr": "Ice",
+      "artistAr": "Ice",
+      "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/3d/b6/d7/3db6d7c1-0cfa-4e8d-9d60-d568092353a3/mzaf_16388465663758468530.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music18/v4/2f/f2/6b/2ff26bf5-9e28-644a-705e-4ca3a0e17492/859717447550_cover.jpg/600x600bb.jpg"
+    },
+    {
+      "id": "sicilienne-op-78",
+      "nameFr": "Sicilienne, Op. 78",
+      "nameAr": "Sicilienne, Op. 78",
+      "artistFr": "Emmanuel Pahud",
+      "artistAr": "Emmanuel Pahud",
+      "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/98/af/94/98af945f-2b31-b338-afac-11f2b5426744/mzaf_10771719159749793062.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music4/v4/6d/15/74/6d1574c6-fd48-51f1-6f7b-17eb23e3dbe5/3375250407402.jpg/600x600bb.jpg"
+    }
+  ]
+}
