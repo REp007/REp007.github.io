@@ -18,7 +18,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
-      - run: npm run build
+      - run: pnpm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/
